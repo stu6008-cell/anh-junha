@@ -53,7 +53,7 @@
   add('b_firefly', '반딧불 봇', '✨', 'bug', 140, { dex: 'bug', when: 'night', area: ['bank'], alert: 32, flee: 55, w: 22, fly: true, glow: '#ffe56b', desc: '꽁무니 전구를 깜빡이며 운하 둑을 떠다닌다.' });
   add('b_beetle', '크롬 풍뎅이', '🪲', 'bug', 200, { dex: 'bug', when: 'night', area: ['yard'], alert: 44, flee: 85, w: 16, glow: '#c8d0e0', desc: '거울처럼 반짝이는 등껍질. 밤의 야적장에서만 보인다.' });
   add('b_spider', '정전기 거미', '🕷️', 'bug', 260, { dex: 'bug', when: 'night', rain: true, area: ['alley'], alert: 40, flee: 85, w: 16, glow: '#b48cff', desc: '비 오는 밤, 주택 골목 전선에서 내려온다. 만지면 찌릿!' });
-  add('b_moth', '황금 오류나방', '🦟', 'bug', 800, { dex: 'bug', when: 'night', hours: [22, 4], area: ['lamp'], flag: 'lamps', chance: 0.04, alert: 52, flee: 110, w: 100, fly: true, glow: '#ffd84a', desc: '켜진 가로등 아래에만 나타나는 금빛 오류. 숨도 죽이고 다가가야 한다.' });
+  add('b_moth', '황금 오류나방', '🦟', 'bug', 800, { dex: 'bug', when: 'night', hours: [22, 4], area: ['lamp'], flag: 'lamps', chance: 0.04, alert: 48, flee: 110, w: 100, fly: true, glow: '#ffd84a', desc: '켜진 가로등 아래에만 나타나는 금빛 오류. 숨도 죽이고 다가가야 한다.' });
 
   // 떠밀려온 부품 6종 — w 확률(%)
   add('p_gear', '녹슨 톱니', '⚙️', 'part', 20, { dex: 'part', w: 35, desc: '어느 기계의 일부였을까. 아직 잘 돌아간다.' });
