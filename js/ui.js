@@ -83,6 +83,7 @@
   // ================================================================== 대화창
   const dlg = { queue: [], cur: null, shown: 0, typing: false, sel: 0, openedAt: 0, acc: 0, choicesAt: 0 };
   const CHOICE_GUARD = 320; // ms
+  const PANEL_GUARD = 450; // ms
   function speakerInfo(sp) {
     if (!sp) return { name: '', pitch: 440 };
     if (typeof sp === 'string') {
@@ -310,6 +311,7 @@
       }
     };
     panel = api;
+    api.openedAt = performance.now();
     api.refresh(false);
     sfx('open');
     NG.events.emit('panel:open', { id: def.id });
@@ -370,6 +372,8 @@
     if (!navs.length) return true;
     const cur = navs[U.clamp(panel.nav, 0, navs.length - 1)];
     if (code === 'Enter' || code === 'Space' || code === 'KeyE') {
+      // 대화를 넘기던 연타가 방금 열린 패널의 첫 버튼(사기 등)을 누르지 않도록 잠깐 막는다
+      if (performance.now() - (panel.openedAt || 0) < PANEL_GUARD) return true;
       cur.click();
       return true;
     }
