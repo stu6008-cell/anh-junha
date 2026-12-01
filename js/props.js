@@ -9,7 +9,7 @@
 
   // ------------------------------------------------------------------ 자연물·거리 소품  (x, y = 기준 타일의 왼쪽 위)
   A.tree = function (c, x, y, t, o) {
-    if (o._shake > 0) x += Math.sin(o._shake * 60) > 0 ? 1 : -1;
+    if (o._sh > t) x += Math.sin(t * 60) > 0 ? 1 : -1;
     px(c, '#2a2e48', x + 5, y + 12, 7, 3); px(c, '#3a3f5c', x + 7, y + 1, 3, 12); px(c, '#565c80', x + 7, y + 1, 1, 12);
     px(c, '#3a3f5c', x + 4, y + 2, 3, 1); px(c, '#3a3f5c', x + 10, y, 3, 1);
     const fl = 0.8 + 0.2 * Math.sin(t * 2.3 + x), sc = Math.floor(t * 5);
@@ -48,7 +48,7 @@
   };
   A.scrap = function (c, x, y, t, o) {
     const spent = scrapSpent(o);
-    if (o._hit > 0) x += Math.sin(o._hit * 70) > 0 ? 1 : -1;
+    if (o._hit > t) x += Math.sin(t * 70) > 0 ? 1 : -1;
     if (spent) { px(c, '#5a5466', x + 3, y + 9, 10, 6); px(c, '#6e687c', x + 5, y + 7, 6, 3); px(c, '#7a4a34', x + 9, y + 10, 3, 3); px(c, '#3f3a4a', x + 3, y + 14, 10, 1); return; }
     px(c, '#5a5466', x + 1, y + 6, 14, 9); px(c, '#6e687c', x + 3, y + 1, 10, 6); px(c, '#8a8498', x + 5, y - 3, 6, 5); px(c, '#9a94a8', x + 5, y - 3, 6, 1);
     px(c, '#7a4a34', x + 2, y + 8, 4, 4); px(c, '#b5653a', x + 2, y + 8, 4, 1); px(c, '#4a4f6c', x + 9, y + 4, 5, 2); px(c, '#8a8fa8', x + 12, y - 1, 2, 6);
