@@ -2,162 +2,116 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>time way</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1a">
+<title>반짝골 일기 — 비 오는 네온 골목 생활</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23151936'/%3E%3Crect x='3' y='4' width='10' height='2' fill='%23ff4fa3'/%3E%3Crect x='3' y='7' width='7' height='2' fill='%2339e6d0'/%3E%3Crect x='3' y='10' width='9' height='2' fill='%23ffe56b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 <script>
-  // 예전 게임 PWA가 남긴 서비스워커/캐시 정리 (sw.js가 자폭하기 전에 새로고침으로 들어온 경우)
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
-  }
-  if (window.caches) {
-    caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
-  }
+  // 예전에 이 주소에서 돌던 PWA의 서비스 워커/캐시를 정리합니다. (새로 등록하지는 않아요)
+  (function () {
+    try {
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+      }
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+      }
+    } catch (e) { /* file:// 등에서는 조용히 넘어갑니다 */ }
+  })();
 </script>
-<style>
-  :root {
-    --bg: #1e1e1e;
-    --panel: #252526;
-    --border: #3c3c3c;
-    --text: #dcdcdc;
-    --accent: #0e639c;
-    --highlight: #094771;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 16px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Consolas, Menlo, "D2Coding", "맑은 고딕", monospace;
-    font-size: 14px;
-  }
-  h1 { font-size: 18px; margin: 0 0 4px; }
-  .hint { color: #888; font-size: 12px; margin-bottom: 12px; }
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-  button, select {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 7px 14px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  button:hover, select:hover { background: #1177bb; }
-  #error { color: #f48771; min-height: 20px; margin-bottom: 8px; }
-  .layout { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px;
-  }
-  .panel h2 { font-size: 13px; margin: 0 0 8px; color: #9cdcfe; font-weight: normal; }
-  textarea {
-    width: 380px;
-    height: 320px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 8px;
-    font-family: inherit;
-    font-size: 14px;
-    resize: vertical;
-  }
-  #code-view {
-    width: 380px;
-    height: 320px;
-    overflow: auto;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 4px 0;
-  }
-  .line { padding: 1px 8px; white-space: pre; color: #b0b0b0; }
-  .line.current { background: var(--highlight); color: #fff; }
-  table { border-collapse: collapse; width: 100%; }
-  td { padding: 4px 12px 4px 0; }
-  td.val { color: #b5cea8; text-align: right; padding-right: 16px; }
-  #status { color: #9cdcfe; margin-bottom: 8px; }
-  #memory-view, #stack-view { color: #ce9178; line-height: 1.5; max-height: 130px; overflow: auto; }
-  .flag {
-    display: inline-block;
-    margin: 0 6px 4px 0;
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    color: #777;
-  }
-  .flag.on { background: #37373d; border-color: #6a9955; color: #b5cea8; }
-  #output-view {
-    white-space: pre-wrap;
-    color: #b5cea8;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 6px;
-    min-height: 40px;
-    max-height: 120px;
-    overflow: auto;
-  }
-</style>
 </head>
 <body>
+<div id="game">
+  <canvas id="cv" aria-label="반짝골 일기 게임 화면"></canvas>
 
-<h1>x86-64 어셈블리 시뮬레이터</h1>
-<div class="hint">코드를 한 줄씩 실행하면서 레지스터가 실제로 바뀌는 걸 보는 도구. mov/movzx/movsx/lea/xchg · add/sub/adc/sbb/inc/dec/neg/cmp · mul/imul/div/idiv/cqo/cdq · and/or/xor/not/test/shl/shr/sar/rol/ror · jmp/call/ret/leave/loop + 모든 조건 점프(je, jne, jg, ja, js, jo...) · setcc/cmovcc · push/pop · syscall(write, exit) — 레지스터 rax~r15 전체 (eax/ax/al 포함), 데이터 db/dw/dd/dq/resb/equ, 주소 [arr+rbx*4], [rbp-8]</div>
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-tl">
+      <div id="hud-clock" class="chip">1일차 08:00</div>
+      <div id="hud-zone" class="chip sub hidden"></div>
+      <div id="hud-buffs"></div>
+      <div id="hud-trackers"></div>
+    </div>
+    <div id="hud-tr">
+      <div id="hud-wallet" class="chip"><span id="hud-lumen">0ℓ</span><span id="hud-spark">⚡ 0</span></div>
+      <div id="hud-buttons"></div>
+    </div>
+    <div id="hud-hint" class="chip hidden"></div>
+    <div id="buildbar" class="hidden"></div>
+  </div>
 
-<div class="controls">
-  <select id="example-select">
-    <option value="basic">1. 넣기 / 계산하기</option>
-    <option value="jump">2. 점프로 반복하기</option>
-    <option value="array">3. 배열 다 더하기</option>
-    <option value="stack">4. 스택 push / pop</option>
-    <option value="func">5. 함수 call / ret</option>
-    <option value="frame">6. 프롤로그 / 에필로그</option>
-    <option value="muldiv">7. 곱하기 / 나누기</option>
-    <option value="bits">8. 비트 다루기</option>
-    <option value="hello">9. 화면에 출력하기</option>
-  </select>
-  <button id="reset-btn">리셋</button>
-  <button id="step-btn">한 줄 실행</button>
-  <button id="run-btn">자동 실행</button>
-  <button id="finish-btn">끝까지</button>
+  <!-- 터치 조작 -->
+  <div id="touch" class="hidden">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <button id="btn-act" type="button" aria-label="행동"><span id="btn-act-icon">✋</span><small id="btn-act-label"></small></button>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- 대화창 -->
+  <div id="dialogue" class="hidden">
+    <div id="dlg-name"></div>
+    <div id="dlg-text"></div>
+    <div id="dlg-choices"></div>
+    <div id="dlg-next">▼</div>
+  </div>
+
+  <!-- 패널 (가방/상점/도감 등은 ui.js가 여기에 만듭니다) -->
+  <div id="panel-layer" class="hidden"></div>
+
+  <!-- 타이틀 -->
+  <div id="title" class="hidden">
+    <div id="title-box">
+      <div id="title-logo"><span class="logo-main">반짝골 일기</span><span class="logo-sub">비 오는 네온 골목 생활</span></div>
+      <div id="title-menu">
+        <button type="button" id="t-continue" class="btn big hidden">이어하기</button>
+        <button type="button" id="t-new" class="btn big">새로 시작</button>
+        <button type="button" id="t-help" class="btn big ghost">도움말</button>
+      </div>
+      <div id="title-new" class="hidden">
+        <label for="t-name">이름을 알려 주세요</label>
+        <input id="t-name" type="text" maxlength="8" placeholder="새내기" autocomplete="off" spellcheck="false">
+        <div class="hood-row"><span>후드 색</span>
+          <button type="button" class="hood sel" data-hood="0" style="--c:#39e6d0" aria-label="청록"></button>
+          <button type="button" class="hood" data-hood="1" style="--c:#ff4fa3" aria-label="분홍"></button>
+          <button type="button" class="hood" data-hood="2" style="--c:#ffe56b" aria-label="노랑"></button>
+        </div>
+        <div class="row">
+          <button type="button" id="t-back" class="btn ghost">뒤로</button>
+          <button type="button" id="t-start" class="btn">이사 가기!</button>
+        </div>
+        <p id="t-warn" class="hidden">※ 새로 시작하면 이전 저장은 덮어써져요.</p>
+      </div>
+      <div id="title-foot">WASD/방향키 이동 · Space 행동 · 휴대폰은 화면 조이스틱</div>
+    </div>
+  </div>
 </div>
 
-<div id="error"></div>
-
-<div class="layout">
-  <div class="panel">
-    <h2>코드 (고치고 "리셋" 누르기)</h2>
-    <textarea id="code" spellcheck="false"></textarea>
-  </div>
-
-  <div class="panel">
-    <h2>실행 (파란 줄 = 다음에 실행될 줄)</h2>
-    <div id="code-view"></div>
-  </div>
-
-  <div class="panel" style="min-width: 250px;">
-    <h2>레지스터</h2>
-    <div id="status"></div>
-    <div id="register-view"></div>
-    <h2 style="margin-top:12px;">플래그</h2>
-    <div id="flags-view"></div>
-    <h2 style="margin-top:12px;">메모리 (배열 / 변수)</h2>
-    <div id="memory-view"></div>
-    <h2 style="margin-top:12px;">스택</h2>
-    <div id="stack-view"></div>
-  </div>
-
-  <div class="panel" style="min-width: 260px;">
-    <h2>출력 (syscall write)</h2>
-    <div id="output-view"></div>
-  </div>
-</div>
-
-<script src="assembly-simulator.js"></script>
+<!-- 코어 -->
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/world.js"></script>
+<script src="js/props.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/social.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/build.js"></script>
+<script src="js/district.js"></script>
+<script src="js/lot.js"></script>
+<script src="js/render.js"></script>
+<script src="js/save.js"></script>
+<!-- 2단계 기능 (각 파일이 NG.features.register 로 스스로 등록) -->
+<script src="js/feat-mine.js"></script>
+<script src="js/feat-sectors.js"></script>
+<script src="js/feat-market.js"></script>
+<script src="js/feat-quests.js"></script>
+<script src="js/feat-ranking.js"></script>
+<script src="js/feat-projects.js"></script>
+<!-- 루프와 입력 (항상 마지막) -->
+<script src="js/main.js"></script>
 </body>
 </html>
