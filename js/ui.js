@@ -84,6 +84,7 @@
   const dlg = { queue: [], cur: null, shown: 0, typing: false, sel: 0, openedAt: 0, acc: 0, choicesAt: 0 };
   const CHOICE_GUARD = 320; // ms
   const PANEL_GUARD = 450; // ms
+  const CLICK_GUARD = 300; // ms
   function speakerInfo(sp) {
     if (!sp) return { name: '', pitch: 440 };
     if (typeof sp === 'string') {
@@ -343,6 +344,18 @@
   UI.refreshPanel = function () {
     if (panel) panel.refresh();
   };
+  // 터치 행동 버튼(pointerdown)으로 연 패널에 같은 탭의 click 이 뒤따라 들어와
+  // 바깥을 눌러 닫히거나 버튼이 눌리는 것을 막는다 (연 직후의 클릭은 버림)
+  $('panel-layer').addEventListener(
+    'click',
+    function (e) {
+      if (panel && performance.now() - (panel.openedAt || 0) < CLICK_GUARD) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+    true
+  );
   $('panel-layer').addEventListener('click', function (e) {
     if (e.target === $('panel-layer')) UI.closePanel();
   });
