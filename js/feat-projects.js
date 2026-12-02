@@ -713,7 +713,7 @@
       b.w = b.el.offsetWidth;
       b.h = b.el.offsetHeight;
     }
-    const p = R.toScreen(b.npc.x, b.npc.y - 27),
+    const p = R.toScreen(b.npc.x, b.npc.y - 27 - (G.charLift ? G.charLift(b.npc.sprite) : 0)),
       vw = window.innerWidth;
     const left = U.clamp(p[0] - b.w / 2, 8, Math.max(8, vw - b.w - 8)),
       top = Math.max(4, p[1] - b.h - 8);
@@ -1200,7 +1200,7 @@
     if (NG.env.rain) {
       const c = G.col(n.def.color || 'pink'),
         x = Math.round(n.x),
-        y = Math.round(n.y) - 24 + hop;
+        y = Math.round(n.y) - 24 - (G.charLift ? G.charLift(n.sprite) : 0) + hop;
       px(ctx, c, x - 6, y + 1, 13, 2);
       px(ctx, c, x - 4, y, 9, 1);
       px(ctx, G.shade(c, 0.7), x - 6, y + 3, 13, 1);

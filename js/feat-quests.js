@@ -1065,7 +1065,7 @@
     switch (n) {
       case 1: {
         const b = NG.ents && NG.ents.get && NG.ents.get('bori');
-        if (b && b.zone === zid && !b.hidden) return { x: b.x, y: b.y - 28 };
+        if (b && b.zone === zid && !b.hidden) return { x: b.x, y: b.y - 28 - (G.charLift ? G.charLift(b.sprite) : 0) };
         t = tileTop(22, 6, 4);
         break;
       }

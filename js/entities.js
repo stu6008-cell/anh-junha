@@ -6,7 +6,7 @@
     T = NG.T,
     W = NG.world,
     Z = NG.zones;
-  const WALK = [1, 0, 2, 0];
+  const WALK = [1, 2, 3, 4]; // 걷기 4프레임 (G.drawChar 가 예전 3프레임 시트에는 1·0·2·0 으로 바꿔 그림)
 
   // ================================================================== 플레이어  (x, y = 발 중심)
   const P = (NG.player = { x: 0, y: 0, dir: 0, frame: 0, walkT: 0, moving: false, sneak: false, lock: 0, anim: null, animT: 0, stuckT: 0 });

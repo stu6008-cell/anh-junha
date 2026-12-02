@@ -10,7 +10,9 @@
     px = G.px,
     P = NG.PAL,
     PR = NG.props;
-  const R = (NG.render = { S: 3, vw: 320, vh: 180, cam: { x: 0, y: 0 }, t: 0 });
+  const R = (NG.render = { S: 3, Q: 1, vw: 320, vh: 180, cam: { x: 0, y: 0 }, t: 0 }); // S = 아트 픽셀 하나의 CSS 크기, Q = 아트 픽셀 하나의 캔버스 픽셀 수 (고화질 2, 기본 1)
+  const HD = G.hd;
+  const lift = id => (G.charLift ? G.charLift(id) : 0); // HD 캐릭터는 키가 5px 더 큼
   const cv = document.getElementById('cv'),
     ctx = cv.getContext('2d');
   const dark = G.canvas(4, 4);
@@ -24,20 +26,25 @@
   R.resize = function () {
     const iw = Math.max(200, window.innerWidth),
       ih = Math.max(200, window.innerHeight);
-    R.S = Math.max(2, Math.round(Math.min(iw, ih) / 190));
+    // 고운 픽셀(아트 픽셀의 절반) 하나가 기기 픽셀 d 개에 딱 맞도록 배율을 정함 → 어느 화질에서도 도트가 고르게 보임
+    const dpr = window.devicePixelRatio || 1,
+      d = Math.max(Math.ceil(dpr - 0.01), Math.round((Math.min(iw, ih) * dpr) / 380));
+    R.S = (2 * d) / dpr;
+    R.Q = HD && HD.on ? 2 : 1;
     R.vw = Math.ceil(iw / R.S);
     R.vh = Math.ceil(ih / R.S);
-    cv.width = R.vw;
-    cv.height = R.vh;
+    cv.width = R.vw * R.Q;
+    cv.height = R.vh * R.Q;
     cv.style.width = R.vw * R.S + 'px';
     cv.style.height = R.vh * R.S + 'px';
-    dark.c.width = R.vw;
-    dark.c.height = R.vh;
+    dark.c.width = R.vw * R.Q;
+    dark.c.height = R.vh * R.Q;
     ctx.imageSmoothingEnabled = false;
-    dark.g.imageSmoothingEnabled = true;
+    dark.g.imageSmoothingEnabled = R.Q === 1; // 고화질에서는 256px 발광 그림을 보간 없이 씀 (느린 기기 배려)
     rain.length = 0;
     for (let i = 0; i < 90; i++) rain.push({ x: Math.random() * (R.vw + 60), y: Math.random() * R.vh, s: 0.8 + Math.random() * 0.5 });
     R.snap();
+    if (HD && HD.onResize) HD.onResize();
   };
   R.view = () => view;
   R.addLight = function (x, y, c, r, a, refl) {
@@ -68,7 +75,7 @@
     const t = camTarget();
     R.cam.x = t[0];
     R.cam.y = t[1];
-    view = { x: Math.round(t[0]), y: Math.round(t[1]), w: R.vw, h: R.vh };
+    view = { x: Math.round(t[0] * R.Q) / R.Q, y: Math.round(t[1] * R.Q) / R.Q, w: R.vw, h: R.vh };
   };
 
   // ------------------------------------------------------------------ 낮밤
@@ -184,13 +191,13 @@
     if (p.anim && p.anim.type === 'shake') x += Math.sin(p.animT * 50) > 0 ? 1 : -1;
     G.shadow(ctx, x, p.y, 9);
     if (p.dir === 3) {
-      drawTool(p);
-      drawFishing(p);
+      R.pass.tool(p);
+      R.pass.fishing(p);
     }
     G.drawChar(ctx, p.sprite(), x, p.y, p.dir, p.frame);
     if (p.dir !== 3) {
-      drawTool(p);
-      drawFishing(p);
+      R.pass.tool(p);
+      R.pass.fishing(p);
     }
   }
   function drawNpc(n) {
@@ -199,7 +206,7 @@
     if (NG.env.rain && n.kind === 'resident') {
       const c = G.col(n.def.color || 'pink'),
         x = Math.round(n.x),
-        y = Math.round(n.y) - 24;
+        y = Math.round(n.y) - 24 - lift(n.sprite);
       px(ctx, c, x - 6, y + 1, 13, 2);
       px(ctx, c, x - 4, y, 9, 1);
       px(ctx, G.shade(c, 0.7), x - 6, y + 3, 13, 1);
@@ -215,13 +222,13 @@
 
   // ------------------------------------------------------------------ 빛 모으기
   const L = [];
-  function pushLight(x, y, c, r, a, refl, seed, mode) {
+  function pushLight(x, y, c, r, a, refl, seed, mode, kind) {
     if (a <= 0.01) return;
     if (x + r < view.x - 12 || x - r > view.x + view.w + 12 || y + r + 60 < view.y || y - r > view.y + view.h) return;
     let f = 0.88 + 0.12 * Math.sin(R.t * 3 + (seed || x) * 0.37);
     if (mode === 'buzz' && U.hash(Math.floor(R.t * 11), (seed || x) | 0, 3) < 0.05) f *= 0.25;
     if (mode === 2 && Math.sin(R.t * 9 + x) < -0.6) f *= 0.15;
-    L.push({ x: x - view.x, y: y - view.y, c: c === 'rainbow' ? G.rainbow(R.t) : c, r: r, a: a * f, refl: refl });
+    L.push({ x: x - view.x, y: y - view.y, c: c === 'rainbow' ? G.rainbow(R.t) : c, r: r, a: a * f, refl: refl, wx: x, wy: y, kind: kind || 'light' });
   }
   function collectLights(z) {
     L.length = 0;
@@ -230,7 +237,7 @@
       const l = sl[i];
       if (l.flag && !NG.flags.has(l.flag)) continue;
       if (l.on && !l.on()) continue;
-      pushLight(l.x, l.y, l.c, l.r, l.a == null ? 0.8 : l.a, l.refl, i * 7.3, l.buzz ? 'buzz' : 0);
+      pushLight(l.x, l.y, l.c, l.r, l.a == null ? 0.8 : l.a, l.refl, i * 7.3, l.buzz ? 'buzz' : 0, l.kind || 'static');
     }
     for (let i = 0; i < visObjs.length; i++) {
       const v = visObjs[i],
@@ -240,7 +247,17 @@
       if (!ls) continue;
       if (Array.isArray(ls)) {
         for (let j = 0; j < ls.length; j++)
-          pushLight(v.x + ls[j].x, v.y + ls[j].y, ls[j].c, ls[j].r, ls[j].a == null ? 0.8 : ls[j].a, ls[j].refl, v.x + j, ls[j].flick || 0);
+          pushLight(
+            v.x + ls[j].x,
+            v.y + ls[j].y,
+            ls[j].c,
+            ls[j].r,
+            ls[j].a == null ? 0.8 : ls[j].a,
+            ls[j].refl,
+            v.x + j,
+            ls[j].flick || 0,
+            ls[j].kind || 'obj'
+          );
       } else
         pushLight(
           v.x + (ls.x == null ? 8 : ls.x),
@@ -250,44 +267,59 @@
           ls.a == null ? 0.8 : ls.a,
           ls.refl,
           v.x,
-          ls.flick || 0
+          ls.flick || 0,
+          ls.kind || 'obj'
         );
     }
     z.floors.forEach(function (id, i) {
       const pl = NG.item(id).place;
-      if (pl && pl.glow) pushLight((i % z.w) * T + 8, Math.floor(i / z.w) * T + 8, pl.glow.c, pl.glow.r, 0.4, false, i);
+      if (pl && pl.glow) pushLight((i % z.w) * T + 8, Math.floor(i / z.w) * T + 8, pl.glow.c, pl.glow.r, 0.4, false, i, 0, 'floor');
     });
     if (!NG.ui.titleOpen) {
       const p = NG.player;
-      pushLight(p.x, p.y - 8, '#cfd8ff', 40, 0.5, false, 1);
+      pushLight(p.x, p.y - 8, '#cfd8ff', 40, 0.5, false, 1, 0, 'player');
     }
     const zid = z.id;
     for (let i = 0; i < NG.npcs.length; i++) {
       const n = NG.npcs[i];
       if (n.zone !== zid || n.hidden) continue;
-      pushLight(n.x, n.y - 9, (n.def && n.def.color) || 'cyan', 16, 0.42, false, i + 3);
+      pushLight(n.x, n.y - 9, (n.def && n.def.color) || 'cyan', 16, 0.42, false, i + 3, 0, 'npc');
     }
     if (z.def.bugs)
       for (let i = 0; i < NG.bugs.list.length; i++) {
         const b = NG.bugs.list[i];
-        pushLight(b.x, b.y - (b.it.fly ? 6 : 0), b.it.glow || 'yellow', b.id === 'b_firefly' || b.id === 'b_moth' ? 14 : 9, 0.75, false, i + 9);
+        pushLight(b.x, b.y - (b.it.fly ? 6 : 0), b.it.glow || 'yellow', b.id === 'b_firefly' || b.id === 'b_moth' ? 14 : 9, 0.75, false, i + 9, 0, 'bug');
       }
     if (z.def.dynLights)
       z.def.dynLights(z, function (x, y, c, r, a, refl) {
-        pushLight(x, y, c, r, a == null ? 0.8 : a, refl, x);
+        pushLight(x, y, c, r, a == null ? 0.8 : a, refl, x, 0, 'dyn');
+      });
+    // 빛 목록 약속(HD.glow)으로 등록된 발광원
+    if (HD)
+      HD.glow.each(z, function (s) {
+        pushLight(s.x, s.y, s.colour, s.radius, s.a == null ? 0.8 : s.a, s.refl, s.x * 0.37 + s.y, s.flick || 0, s.kind || 'prop');
       });
     for (let i = 0; i < frameLights.length; i++) {
       const l = frameLights[i];
-      pushLight(l.x, l.y, l.c, l.r, l.a, l.refl, l.x);
+      pushLight(l.x, l.y, l.c, l.r, l.a, l.refl, l.x, 0, 'fx');
     }
     frameLights.length = 0;
+    if (HD) {
+      // 지난 프레임의 빛 목록 (세계 좌표) — 젖은 바닥 반사 등 다른 패스가 읽음
+      const fr = HD.glow.frame;
+      fr.length = 0;
+      for (let i = 0; i < L.length; i++) fr.push({ x: L[i].wx, y: L[i].wy, radius: L[i].r, colour: L[i].c, kind: L[i].kind, a: L[i].a, refl: !!L[i].refl });
+    }
   }
+  R.collectLights = collectLights;
+  R.lights = () => L; // 화면 좌표(x, y) + 세계 좌표(wx, wy) 의 이번 프레임 빛
   function lighting(z, amb) {
     const nf = amb.nf,
       wet = NG.env.rain;
     collectLights(z);
     if (amb.alpha > 0.01) {
       const g = dark.g;
+      g.setTransform(R.Q, 0, 0, R.Q, 0, 0);
       g.globalCompositeOperation = 'source-over';
       g.globalAlpha = 1;
       g.clearRect(0, 0, R.vw, R.vh);
@@ -295,7 +327,7 @@
       g.fillRect(0, 0, R.vw, R.vh);
       if (nf > 0.02) {
         g.globalCompositeOperation = 'destination-out';
-        const w = G.glow('#ffffff');
+        const w = R.Q > 1 && G.glowHD ? G.glowHD('#ffffff') : G.glow('#ffffff');
         for (let i = 0; i < L.length; i++) {
           const l = L[i],
             r = l.r * 1.25;
@@ -305,7 +337,7 @@
         g.globalCompositeOperation = 'source-over';
         g.globalAlpha = 1;
       }
-      ctx.drawImage(dark.c, 0, 0);
+      ctx.drawImage(dark.c, 0, 0, R.vw, R.vh); // 어둠 층도 화면과 같은 해상도 → 1:1 로 덮음
     }
     ctx.globalCompositeOperation = 'lighter';
     const k = 0.1 + 0.5 * nf;
@@ -314,7 +346,7 @@
       G.drawGlow(ctx, l.x, l.y, l.c, l.r, l.a * k);
       if (l.refl && nf > 0.05) {
         ctx.globalAlpha = Math.min(1, (wet ? 0.34 : 0.13) * nf * l.a);
-        ctx.drawImage(G.glow(l.c), l.x - 10, l.y + 8, 20, 54);
+        ctx.drawImage(R.Q > 1 && G.glowHD ? G.glowHD(l.c) : G.glow(l.c), l.x - 10, l.y + 8, 20, 54);
         ctx.globalAlpha = 1;
       }
     }
@@ -332,14 +364,7 @@
           const h = U.hash(tx, ty, 5);
           if (h > 0.17) continue;
           ctx.globalAlpha = nf * (0.25 + 0.2 * Math.sin(R.t * 2 + tx));
-          px(
-            ctx,
-            h < 0.085 ? P.pink : P.cyan,
-            tx * T - view.x + 2 + Math.floor((R.t * 6 + tx * 5) % 8),
-            ty * T - view.y + 4 + Math.floor(h * 60),
-            5,
-            1
-          );
+          px(ctx, h < 0.085 ? P.pink : P.cyan, tx * T - view.x + 2 + Math.floor((R.t * 6 + tx * 5) % 8), ty * T - view.y + 4 + Math.floor(h * 60), 5, 1);
         }
       ctx.globalAlpha = 1;
     }
@@ -413,12 +438,12 @@
     for (let i = 0; i < NG.npcs.length; i++) {
       const n = NG.npcs[i];
       if (n.zone !== zid || n.hidden) continue;
-      if (n.emote) bubble(n.x, n.y - 25, n.emote);
+      if (n.emote) bubble(n.x, n.y - 25 - lift(n.sprite), n.emote);
       if (n.perform) {
         for (let k = 0; k < 2; k++) {
           const ph = (R.t * 0.6 + k * 0.5) % 1,
             x = Math.round(n.x + 8 + k * 5 + Math.sin(ph * 6) * 2),
-            y = Math.round(n.y - 18 - ph * 14);
+            y = Math.round(n.y - 18 - lift(n.sprite) - ph * 14);
           ctx.globalAlpha = 1 - ph;
           px(ctx, k ? P.pink : P.cyan, x, y, 1, 5);
           px(ctx, k ? P.pink : P.cyan, x - 2, y + 3, 3, 2);
@@ -431,16 +456,17 @@
     const F = NG.fishing;
     if (F.active && F.phase === 'bite') {
       const x = Math.round(p.x),
-        y = Math.round(p.y) - 26 - Math.round(Math.abs(Math.sin(R.t * 14)) * 2);
+        y = Math.round(p.y) - 26 - lift(p.sprite()) - Math.round(Math.abs(Math.sin(R.t * 14)) * 2);
       px(ctx, '#0b0d1a', x - 3, y - 9, 6, 13);
       px(ctx, P.yellow, x - 2, y - 8, 4, 7);
       px(ctx, P.yellow, x - 2, y, 4, 3);
       px(ctx, '#ffffff', x - 2, y - 8, 1, 3);
     }
     if (p.sneak && p.moving) {
-      px(ctx, '#e6eeff', Math.round(p.x) - 4, Math.round(p.y) - 25, 1, 1);
-      px(ctx, '#e6eeff', Math.round(p.x), Math.round(p.y) - 25, 1, 1);
-      px(ctx, '#e6eeff', Math.round(p.x) + 4, Math.round(p.y) - 25, 1, 1);
+      const sy = Math.round(p.y) - 25 - lift(p.sprite());
+      px(ctx, '#e6eeff', Math.round(p.x) - 4, sy, 1, 1);
+      px(ctx, '#e6eeff', Math.round(p.x), sy, 1, 1);
+      px(ctx, '#e6eeff', Math.round(p.x) + 4, sy, 1, 1);
     }
     // 짓기 유령 / 대상 표시
     const t = NG.act.last;
@@ -454,7 +480,7 @@
         const pl = b.item.place;
         if (pl.type === 'floor' || pl.type === 'soil') {
           const f = PR.floor(b.item.id);
-          if (f) ctx.drawImage(f, x, y);
+          if (f) ctx.drawImage(f, x, y, T, T);
         } else if (PR.art[pl.art]) PR.art[pl.art](ctx, x, y, R.t, { id: b.item.id }, z);
         ctx.globalAlpha = 1;
       }
@@ -497,6 +523,7 @@
     R.t += dt;
     NG.env.t = R.t;
     if (!s || !z) {
+      ctx.setTransform(R.Q, 0, 0, R.Q, 0, 0);
       ctx.fillStyle = P.ink;
       ctx.fillRect(0, 0, R.vw, R.vh);
       return;
@@ -507,10 +534,11 @@
     R.cam.y += (ct[1] - R.cam.y) * kk;
     if (Math.abs(ct[0] - R.cam.x) < 0.3) R.cam.x = ct[0];
     if (Math.abs(ct[1] - R.cam.y) < 0.3) R.cam.y = ct[1];
-    view = { x: Math.round(R.cam.x), y: Math.round(R.cam.y), w: R.vw, h: R.vh };
+    view = { x: Math.round(R.cam.x * R.Q) / R.Q, y: Math.round(R.cam.y * R.Q) / R.Q, w: R.vw, h: R.vh }; // 고화질에서는 카메라도 고운 픽셀 단위로 움직임
     const amb = R.ambient(z);
     NG.env.nf = amb.nf;
     NG.env.rain = !!s.rain && z.def.ambient.rain !== false;
+    ctx.setTransform(R.Q, 0, 0, R.Q, 0, 0); // 기본 변환: 아래의 모든 그리기는 아트 픽셀 좌표로 하고, 캔버스에는 Q배로 찍힘
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = P.ink;
@@ -524,16 +552,17 @@
       y0 = Math.max(0, Math.floor(view.y / T)),
       y1 = Math.min(z.h - 1, Math.floor((view.y + view.h) / T));
     const wf = Math.floor(R.t * 2) % 2,
-      hasFloors = z.floors.size > 0;
+      hasFloors = z.floors.size > 0,
+      hdT = R.Q > 1 && !!G.tileHD;
     for (let ty = y0; ty <= y1; ty++)
       for (let tx = x0; tx <= x1; tx++) {
         const i = ty * z.w + tx;
-        ctx.drawImage(G.tile(z.tiles[i], z.vars[i], wf), tx * T, ty * T);
+        ctx.drawImage((hdT && G.tileHD(z.tiles[i], z.vars[i], wf)) || G.tile(z.tiles[i], z.vars[i], wf), tx * T, ty * T, T, T); // HD 타일(32px)이 있으면 그것을, 없으면 예전 16px 타일을 2배로
         if (hasFloors) {
           const f = z.floors.get(i);
           if (f) {
             const fc = PR.floor(f);
-            if (fc) ctx.drawImage(fc, tx * T, ty * T);
+            if (fc) ctx.drawImage(fc, tx * T, ty * T, T, T);
           }
         }
       }
@@ -571,6 +600,7 @@
     if (z.def.bugs) for (let i = 0; i < NG.bugs.list.length; i++) drawList.push({ y: NG.bugs.list[i].y + 5, t: 3, g: NG.bugs.list[i] });
     if (!NG.ui.titleOpen) drawList.push({ y: NG.player.y + 0.1, t: 4 });
     drawList.sort((a, b) => a.y - b.y);
+    if (R.pass.ground) R.pass.ground(ctx, z, view); // 바닥 위·물건 아래 (젖은 바닥 반사 등). 세계 좌표
     for (let i = 0; i < drawList.length; i++) {
       const d = drawList[i];
       if (d.t === 0) {
@@ -578,30 +608,48 @@
       } else if (d.t === 1) PR.drawBuilding(ctx, d.b, R.t);
       else if (d.t === 2) {
         if (d.n.draw) d.n.draw(ctx, d.n, R.t);
-        else drawNpc(d.n);
-      } else if (d.t === 3) drawBugEnt(d.g);
-      else drawPlayer();
+        else R.pass.npc(d.n);
+      } else if (d.t === 3) R.pass.bug(d.g);
+      else R.pass.player();
     }
     ctx.globalAlpha = 1;
     if (z.def.drawOver) z.def.drawOver(ctx, z, view);
     if (!NG.ui.titleOpen) NG.features.call('drawWorld', ctx, view);
     ctx.restore();
 
-    lighting(z, amb);
-    if (NG.env.rain) drawRain(dt);
+    R.pass.lighting(z, amb);
+    if (NG.env.rain) R.pass.rain(dt);
 
     ctx.save();
     ctx.translate(-view.x, -view.y);
-    overlays(z);
+    R.pass.overlays(z);
     if (!NG.ui.titleOpen) NG.features.call('drawOverlay', ctx, view);
     ctx.restore();
     ctx.globalAlpha = 1;
+    if (R.pass.post) R.pass.post(ctx, z, view); // 화면 좌표 마무리 효과
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
 
     const fa = Z.fadeAlpha();
     if (fa > 0) {
       ctx.fillStyle = 'rgba(11,13,26,' + fa + ')';
       ctx.fillRect(0, 0, R.vw, R.vh);
     }
+  };
+  // 그리기 단계들. 다른 파일(js/art-*.js)이 감싸서 바꿀 수 있음: const old = R.pass.rain; R.pass.rain = dt => (NG.hd.on ? mine(dt) : old(dt));
+  R.ctx = ctx;
+  R.pass = {
+    lighting: lighting,
+    rain: drawRain,
+    overlays: overlays,
+    npc: drawNpc,
+    player: drawPlayer,
+    bug: drawBugEnt,
+    tool: drawTool,
+    fishing: drawFishing,
+    bubble: bubble,
+    ground: null,
+    post: null
   };
   window.addEventListener('resize', R.resize);
   window.addEventListener('orientationchange', function () {
