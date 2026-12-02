@@ -454,6 +454,7 @@
 
   // 상인 그림: cx = 가운데, by = 계산대 윗면 (그 위로 14px쯤)
   function drawVendor(c, v, cx, by, t) {
+    if (NG.hd && NG.hd.on && NG.hd.drawVendor && NG.hd.drawVendor(c, v, cx, by, t)) return; // 고화질 상인 (js/art-chars.js)
     const bob = Math.floor(t * 2 + cx) % 2,
       y = by - bob;
     if (v === 'seed') {
@@ -865,6 +866,8 @@
 
   const portraits = {};
   function portrait(v) {
+    const hp = NG.hd && NG.hd.on && NG.hd.vendorPortrait && NG.hd.vendorPortrait(v); // 고화질 초상화 (js/art-chars.js)
+    if (hp) return hp;
     if (portraits[v]) return portraits[v];
     const cv = G.canvas(18, 18);
     px(cv.g, '#1a2040', 0, 0, 18, 18);

@@ -95,6 +95,7 @@
   }
   function dlgNext() {
     const e = dlg.queue.shift();
+    NG.events.emit('dlg:speaker', { sp: e ? e.sp : null }); // 말하는 이가 바뀜 → 초상화 (js/art-chars.js)
     if (!e) {
       dlg.cur = null;
       $('dialogue').classList.add('hidden');
