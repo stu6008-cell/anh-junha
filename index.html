@@ -177,13 +177,20 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 .shots .screen:hover{transform:translateY(-6px)}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .facts span{border:1px solid #2f3540;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:#dfe3ea}
+
+/* v5: display font, no emoji */
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+.hero h1{font-family:"Bebas Neue","Pretendard","Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;font-size:clamp(56px,min(12vw,19vh),200px)}
+.pill{min-height:120px;justify-content:flex-end}
+.avatar{font-size:26px;font-weight:900;letter-spacing:-1px}
+.meet .icon{font-size:44px;font-weight:900;line-height:1.1;letter-spacing:-.03em}
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">🐿️ S<span>D</span>A</a>
+    <a class="logo" href="#top">S<span>D</span>A</a>
     <nav>
       <a href="#about">소개</a>
       <a href="#os">SDA OS</a>
@@ -216,12 +223,12 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
     <h2 class="rv">SDA는<br>어떤 곳인가요?</h2>
     <p class="lead rv">SDA는 <b>Software Development Alliance(소프트웨어 개발 연합)</b>의 약자로, 독자적인 소프트웨어 개발과 기술 연구를 목적으로 설립된 개발 조직입니다.</p>
     <div class="values rv">
-      <div class="pill"><span class="em">🧭</span>기술적 독립성</div>
-      <div class="pill"><span class="em">🛡️</span>안전성</div>
-      <div class="pill"><span class="em">⚡</span>효율성</div>
-      <div class="pill"><span class="em">🕊️</span>개발의 자유</div>
+      <div class="pill">기술적 독립성</div>
+      <div class="pill">안전성</div>
+      <div class="pill">효율성</div>
+      <div class="pill">개발의 자유</div>
     </div>
-    <div class="masc-card rv"><span class="big">🐿️</span><div><h3>공식 마스코트 — 다람쥐</h3><p>공식 슬로건: “함께 연구하고, 스스로 창조한다”</p></div></div>
+    <div class="masc-card rv"><div><h3>공식 마스코트 — 다람쥐</h3><p>공식 슬로건: “함께 연구하고, 스스로 창조한다”</p></div></div>
   </div>
 </section>
 
@@ -255,7 +262,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
     <p class="lead rv">SDA는 효율적인 조직 운영과 기술 개발을 위해 이사장과 세 개의 독립적인 부서로 구성됩니다.</p>
 
     <div class="card chair rv" style="margin-bottom:24px">
-      <div class="avatar" aria-hidden="true">🥛</div>
+      <div class="avatar" aria-hidden="true">SDA</div>
       <div>
         <div class="title">우두두유머리 (이사장)</div>
         <p class="name">조아엘</p>
@@ -428,7 +435,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
     <p class="lead rv">SDA는 효율적인 조직 운영과 기술 개발을 위해 총 4가지 방식의 회의를 합니다.</p>
     <div class="grid g4 rv">
       <div class="card meet">
-        <div class="icon">📅</div>
+        <div class="icon">01</div>
         <div class="tag">주 1회</div>
         <h3>정기회의</h3>
         <ul>
@@ -439,7 +446,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
         </ul>
       </div>
       <div class="card meet">
-        <div class="icon">🚨</div>
+        <div class="icon">02</div>
         <div class="tag">필요할 때</div>
         <h3>긴급회의</h3>
         <ul>
@@ -450,7 +457,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
         </ul>
       </div>
       <div class="card meet">
-        <div class="icon">🎯</div>
+        <div class="icon">03</div>
         <div class="tag">매년 3월 1일</div>
         <h3>연례회의</h3>
         <ul>
@@ -461,7 +468,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
         </ul>
       </div>
       <div class="card meet">
-        <div class="icon">⚖️</div>
+        <div class="icon">04</div>
         <div class="tag">벌점 15점 초과 시</div>
         <h3>징계회의</h3>
         <ul>
@@ -472,7 +479,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
         </ul>
       </div>
     </div>
-    <div class="note rv">📝 모든 회의 내용은 기록되며, 기록한 것은 수정할 수 없다.</div>
+    <div class="note rv">모든 회의 내용은 기록되며, 기록한 것은 수정할 수 없다.</div>
   </div>
 </section>
 
@@ -546,7 +553,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 <footer>
   <div class="wrap">
     <div class="logo">S<span>D</span>A</div>
-    <b>Software Development Alliance</b> 🐿️<br>
+    <b>Software Development Alliance</b> <br>
     함께 연구하고, 스스로 창조한다 · Research Together, Create Independently
   </div>
 </footer>
