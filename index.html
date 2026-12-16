@@ -263,6 +263,14 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 .js .eyebrow.rv::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .3s}
 .js .eyebrow.rv.in::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.js .values.rv>*,.js .g4.rv>*,.js .stats.rv>*{opacity:1;transform:none}}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;border-top:1px solid #333;padding-top:32px;margin-top:10px}
+.foot h3{color:#fff;font-size:14px;letter-spacing:2px;margin:0 0 10px}
+.foot a{display:block;color:#ccc;padding:3px 0;width:fit-content;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.foot a:hover{color:var(--accent);border-color:var(--accent)}
+.foot a[href^="mailto"]{font-size:clamp(16px,2vw,20px);font-weight:700;color:#fff}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -277,6 +285,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
       <a href="#org">조직</a>
       <a href="#meetings">회의</a>
       <a href="#rules">규정</a>
+      <a href="#contact">문의</a>
       <a class="cta" href="#org">부서 보기</a>
     </nav>
   </div>
@@ -646,11 +655,24 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 
 </main>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
     <div class="logo">S<span>D</span>A</div>
-    <b>Software Development Alliance</b> <br>
-    함께 연구하고, 스스로 창조한다 · Research Together, Create Independently
+    <div class="foot">
+      <div>
+        <b>Software Development Alliance</b><br>
+        함께 연구하고, 스스로 창조한다<br>Research Together, Create Independently
+      </div>
+      <div>
+        <h3>문의</h3>
+        <a href="mailto:ahnjunha7@gmail.com">ahnjunha7@gmail.com</a>
+        <a href="mailto:ahnjunha77@gmail.com">ahnjunha77@gmail.com</a>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <a href="#about">소개</a><a href="#os">SDA OS</a><a href="#org">조직</a><a href="#meetings">회의</a><a href="#rules">규정</a>
+      </div>
+    </div>
   </div>
 </footer>
 
