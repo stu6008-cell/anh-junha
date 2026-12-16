@@ -159,6 +159,24 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 #rules summary:hover{color:var(--accent)}
 #rules details .body{padding:0 4px 30px 80px;font-size:17px}
 @media(max-width:520px){#rules details .body{padding-left:4px}}
+
+/* v4: real SDA OS captures */
+.hero-box{background:#0b1f3a url(img/desktop.jpg) center/cover no-repeat;animation:none}
+.hero-box::after{background:linear-gradient(180deg,rgba(5,14,30,.62),rgba(5,14,30,.38) 45%,rgba(5,14,30,.78))}
+.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero .cap{position:absolute!important;right:18px;bottom:16px;font-size:12px;opacity:.8;font-weight:600}
+#os{background:#0e1116;color:#fff}
+#os .lead{color:#a9b0bb}
+#os .lead b{color:#fff}
+.screen{margin:0;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);border:1px solid #2a2f38}
+.screen img{display:block;width:100%;height:auto}
+.screen figcaption{padding:16px 20px;background:#171b22;font-size:15px;color:#c9ced6}
+.screen figcaption b{color:#fff;display:block;font-size:18px;font-weight:900}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+.shots .screen{transition:transform .25s}
+.shots .screen:hover{transform:translateY(-6px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.facts span{border:1px solid #2f3540;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:#dfe3ea}
 </style>
 </head>
 <body>
@@ -168,6 +186,7 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
     <a class="logo" href="#top">🐿️ S<span>D</span>A</a>
     <nav>
       <a href="#about">소개</a>
+      <a href="#os">SDA OS</a>
       <a href="#org">조직</a>
       <a href="#meetings">회의</a>
       <a href="#rules">규정</a>
@@ -181,13 +200,12 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 <div class="hero">
   <div class="wrap">
     <div class="hero-box">
-      <span class="float f1" aria-hidden="true">🌰</span><span class="float f2" aria-hidden="true">💻</span><span class="float f3" aria-hidden="true">⚙️</span><span class="float f4" aria-hidden="true">🌰</span>
-      <span class="mascot" role="img" aria-label="SDA 공식 마스코트 다람쥐">🐿️</span>
       <p class="full"><b>S</b>oftware <b>D</b>evelopment <b>A</b>lliance</p>
       <h1>Research Together,<br><em>Create</em> Independently!</h1>
       <p class="kr">함께 연구하고, 스스로 창조한다</p>
-      <div class="btns"><a class="btn" href="#about">SDA 알아보기</a><a class="btn ghost" href="#org">조직 구성 보기</a></div>
+      <div class="btns"><a class="btn" href="#about">SDA 알아보기</a><a class="btn ghost" href="#os">SDA OS 보기</a></div>
       <span class="scroll" aria-hidden="true">SCROLL ↓</span>
+      <span class="cap">배경: SDA OS 실제 화면</span>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i></div></div>
@@ -205,6 +223,23 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
       <div class="pill"><span class="em">🕊️</span>개발의 자유</div>
     </div>
     <div class="masc-card rv"><span class="big">🐿️</span><div><h3>공식 마스코트 — 다람쥐</h3><p>공식 슬로건: “함께 연구하고, 스스로 창조한다”</p></div></div>
+  </div>
+</section>
+
+<section id="os">
+  <div class="wrap">
+    <div class="eyebrow rv">Project</div>
+    <h2 class="rv">SDA OS</h2>
+    <p class="lead rv">O부서에서 개발 중인 운영체제입니다. 리눅스 커널 위에 <b>부트로더, 시스템, 데스크톱, 컴파일러</b>를 직접 만들었습니다. 아래 화면은 모두 SDA OS를 실제로 켜서 찍은 것입니다.</p>
+    <div class="facts rv"><span>Linux 6.18 커널</span><span>직접 만든 데스크톱</span><span>자체 C 컴파일러</span><span>쉘 · 기본 명령어</span><span>샌드박스 보안</span><span>한글 입력기</span></div>
+    <figure class="screen rv"><img src="img/desktop.jpg" width="1280" height="800" alt="SDA OS 데스크톱 화면. 위에는 메뉴 막대, 아래에는 앱 독이 있다."><figcaption><b>데스크톱</b>메뉴 막대와 독이 있는 기본 화면</figcaption></figure>
+    <div class="shots">
+      <figure class="screen rv"><img loading="lazy" src="img/about.jpg" width="1280" height="800" alt="SDA에 대하여 창. 도토리 로고와 버전 3.9가 보인다."><figcaption><b>SDA에 대하여</b>도토리 로고와 시스템 정보</figcaption></figure>
+      <figure class="screen rv"><img loading="lazy" src="img/terminal.jpg" width="1280" height="800" alt="터미널에서 uname과 ps 명령을 실행한 화면."><figcaption><b>터미널</b>직접 만든 쉘과 명령어</figcaption></figure>
+      <figure class="screen rv"><img loading="lazy" src="img/monitor.jpg" width="1280" height="800" alt="시스템 모니터. CPU, 메모리, 프로세스 목록이 보인다."><figcaption><b>시스템 모니터</b>CPU · 메모리 · 프로세스</figcaption></figure>
+      <figure class="screen rv"><img loading="lazy" src="img/acorn.jpg" width="1280" height="800" alt="게임 도토리 산. 다람쥐가 도토리를 모으는 플랫폼 게임."><figcaption><b>도토리 산</b>다람쥐가 도토리를 모으는 게임</figcaption></figure>
+      <figure class="screen rv"><img loading="lazy" src="img/soom.jpg" width="1280" height="800" alt="게임 SOOM 실행 화면."><figcaption><b>SOOM</b>공개 둠 엔진과 Freedoom 위에 만든 게임</figcaption></figure>
+    </div>
   </div>
 </section>
 
