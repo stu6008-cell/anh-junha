@@ -6,155 +6,111 @@
 <title>SDA — Software Development Alliance</title>
 <meta name="description" content="SDA(Software Development Alliance)는 독자적인 소프트웨어 개발과 기술 연구를 목적으로 설립된 개발 조직입니다.">
 <style>
-:root {
-  --bg: #14110f;
-  --bg-2: #1c1815;
-  --card: #231e1a;
-  --line: #3a312a;
-  --text: #f3ece4;
-  --muted: #b3a597;
-  --accent: #e8913a;
-  --accent-2: #f6c177;
-  --e: #6fb1ff;
-  --f: #7fd6a0;
-  --o: #e8913a;
-  --radius: 16px;
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #faf6f1;
-    --bg-2: #f2ebe2;
-    --card: #ffffff;
-    --line: #e2d6c8;
-    --text: #2a211a;
-    --muted: #75675a;
-    --accent: #c96a12;
-    --accent-2: #9a4f0a;
-    --e: #2f6fc4;
-    --f: #2c8a55;
-    --o: #c96a12;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  line-height: 1.7;
-  word-break: keep-all;
-}
-a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-/* nav */
-header.nav {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-.logo { font-weight: 900; font-size: 20px; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
-.logo span { color: var(--accent); }
-.nav nav { display: flex; gap: 4px; overflow-x: auto; }
-.nav nav a { padding: 6px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); white-space: nowrap; }
-.nav nav a:hover { background: var(--bg-2); color: var(--text); }
-
-/* hero */
-.hero { padding: 90px 0 70px; text-align: center; position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: -40% -10% auto; height: 520px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), transparent);
-  pointer-events: none;
-}
-.hero > * { position: relative; }
-.mascot { font-size: 84px; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-8px) rotate(-4deg); } }
-@media (prefers-reduced-motion: reduce) { .mascot { animation: none; } html { scroll-behavior: auto; } }
-.hero h1 { font-size: clamp(64px, 16vw, 128px); margin: 8px 0 0; letter-spacing: 10px; font-weight: 900; line-height: 1; }
-.hero .full { font-size: clamp(16px, 3.4vw, 24px); color: var(--accent-2); letter-spacing: 3px; margin: 10px 0 26px; font-weight: 600; }
-.hero .full b { color: var(--accent); }
-.slogan { font-size: clamp(20px, 4.4vw, 32px); font-weight: 800; margin: 0; }
-.slogan-en { color: var(--muted); font-style: italic; margin: 4px 0 0; }
-
-/* sections */
-section { padding: 64px 0; border-top: 1px solid var(--line); }
-.eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
-h2 { font-size: clamp(26px, 5vw, 36px); margin: 4px 0 14px; line-height: 1.3; }
-.lead { color: var(--muted); max-width: 720px; margin: 0 0 28px; }
-.grid { display: grid; gap: 16px; }
-.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.g4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.card h3 { margin: 0 0 8px; font-size: 19px; }
-.card h4 { margin: 18px 0 6px; font-size: 14px; color: var(--accent-2); letter-spacing: 1px; }
-ul { margin: 0; padding-left: 20px; }
-li { margin: 3px 0; }
-.card p { margin: 0 0 8px; }
-.muted { color: var(--muted); }
-
-.values { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.pill { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 18px; font-weight: 700; }
-
-/* chair */
-.chair { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
-.avatar {
-  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 40px;
-  background: var(--bg-2); border: 2px solid var(--accent);
-}
-.chair .title { color: var(--accent); font-weight: 700; font-size: 14px; }
-.chair .name { font-size: 26px; font-weight: 900; margin: 0; }
-@media (max-width: 520px) { .chair { grid-template-columns: 1fr; text-align: center; } .avatar { margin: 0 auto; } .chair ul { text-align: left; } }
-
-/* division tabs */
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-.tab {
-  font: inherit; color: var(--text); cursor: pointer; text-align: left;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px;
-  transition: transform .15s, border-color .15s;
-}
-.tab:hover { transform: translateY(-2px); }
-.tab .letter { font-size: 34px; font-weight: 900; line-height: 1; color: var(--c); }
-.tab .kr { font-weight: 800; display: block; margin-top: 4px; }
-.tab .en { color: var(--muted); font-size: 12px; display: block; }
-.tab[aria-selected="true"] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
-.tab:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-.panel { --c: var(--accent); }
-.panel[hidden] { display: none; }
-.panel .head { border-left: 4px solid var(--c); padding-left: 16px; margin-bottom: 18px; }
-.panel .head h3 { font-size: 24px; margin: 0; }
-.panel .head h3 b { color: var(--c); }
-.quote { font-size: 20px; font-weight: 800; color: var(--c); margin: 0; }
-.quote small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 6px; }
-.member .role { color: var(--c); font-size: 13px; font-weight: 700; }
-.member h3 { font-size: 22px; }
-.badge { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; }
-@media (max-width: 520px) { .tab .en { display: none; } .tab { text-align: center; } }
-
-/* meetings */
-.meet .icon { font-size: 30px; }
-.meet .tag { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 1px; }
-.note {
-  margin-top: 18px; padding: 14px 18px; border-radius: var(--radius);
-  background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1px solid var(--accent);
-  font-weight: 600;
-}
-
-/* rules */
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
-summary { cursor: pointer; padding: 14px 18px; font-weight: 700; list-style: none; display: flex; gap: 12px; align-items: center; }
-summary::-webkit-details-marker { display: none; }
-summary .no { color: var(--accent); min-width: 54px; }
-summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 20px; }
-details[open] summary::after { content: "–"; }
-details .body { padding: 0 18px 16px 84px; color: var(--muted); }
-@media (max-width: 520px) { details .body { padding-left: 22px; } }
-
-footer { border-top: 1px solid var(--line); padding: 36px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
-footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; }
+:root{--ink:#111;--muted:#666;--line:#ececec;--bg:#fff;--soft:#f6f6f4;--accent:#ff7a1a;--yellow:#ffd84d;--cream:#fff3cf;--e:#3b82f6;--f:#19b36b;--o:#ff7a1a;--r:32px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.logo{font-weight:900;font-size:26px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav nav a{padding:8px 16px;border-radius:999px;font-size:16px;font-weight:700;white-space:nowrap}
+.nav nav a:hover{background:var(--soft)}
+.nav nav a.cta{background:var(--ink);color:#fff}
+.nav nav a.cta:hover{background:var(--accent)}
+@media(max-width:560px){.nav nav a.cta{display:none}.nav nav a{padding:8px 10px;font-size:14px}}
+.hero{padding:12px 0 0}
+.hero .wrap{max-width:1400px;padding:0 16px}
+.hero-box{position:relative;overflow:hidden;background:var(--cream);border-radius:48px;padding:clamp(56px,10vw,120px) 24px clamp(64px,10vw,120px);text-align:center}
+.hero h1{font-size:clamp(44px,9.5vw,132px);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:14px 0 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .kr{font-size:clamp(20px,3.4vw,34px);font-weight:800;margin:22px 0 0}
+.hero .full{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:8px 20px;font-weight:700;font-size:clamp(13px,2vw,16px);letter-spacing:.5px;margin:0}
+.hero .full b{color:var(--yellow)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:800;font-size:17px;background:var(--ink);color:#fff;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px);background:var(--accent)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--yellow)}
+.mascot{font-size:clamp(72px,12vw,130px);line-height:1;display:block;animation:bob 3s ease-in-out infinite}
+.float{position:absolute;font-size:clamp(34px,6vw,72px);animation:bob 4s ease-in-out infinite;user-select:none}
+.f1{left:6%;top:16%}.f2{right:7%;top:22%;animation-delay:-1s}.f3{left:10%;bottom:12%;animation-delay:-2s}.f4{right:10%;bottom:14%;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-6deg)}}
+.marquee{background:var(--ink);color:#fff;overflow:hidden;margin-top:40px;padding:18px 0;white-space:nowrap;font-weight:900;font-size:clamp(20px,3vw,32px);letter-spacing:-.5px}
+.marquee div{display:inline-block;animation:slide 28s linear infinite}
+.marquee i{font-style:normal;color:var(--yellow);margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:clamp(72px,10vw,130px) 0}
+section.alt{background:var(--soft)}
+.eyebrow{color:var(--accent);font-weight:900;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(34px,6.4vw,72px);margin:6px 0 18px;line-height:1.1;letter-spacing:-.035em;font-weight:900}
+.lead{color:var(--muted);max-width:780px;margin:0 0 40px;font-size:clamp(17px,2.2vw,22px);font-weight:500}
+.lead b{color:var(--ink)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border-radius:var(--r);padding:30px;border:1px solid var(--line);transition:transform .25s}
+section.alt .card{border-color:transparent}
+.card:hover{transform:translateY(-4px)}
+.card h3{margin:0 0 10px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.card h4{margin:22px 0 6px;font-size:14px;color:var(--muted);letter-spacing:1px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.card p{margin:0 0 8px}.muted{color:var(--muted)}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.pill{border-radius:var(--r);padding:34px 26px;font-weight:900;font-size:24px;letter-spacing:-.02em;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.pill:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.pill .em{font-size:46px;line-height:1}
+.pill:nth-child(1){background:#ffe3c7}.pill:nth-child(2){background:#d7e8ff}.pill:nth-child(3){background:#fff0a8}.pill:nth-child(4){background:#d4f5e2}
+.masc-card{margin-top:20px;background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.masc-card .big{font-size:80px;line-height:1}
+.masc-card h3{margin:0;font-size:28px;font-weight:900}
+.masc-card p{margin:4px 0 0;color:#bbb}
+.chair{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--yellow);border:0}
+.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:#fff}
+.chair .title{font-weight:900;font-size:15px}
+.chair .name{font-size:44px;font-weight:900;margin:0;letter-spacing:-.03em;line-height:1.2}
+@media(max-width:520px){.chair{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}.chair ul{text-align:left}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.tab{font:inherit;cursor:pointer;text-align:left;color:#fff;background:var(--c);border:0;border-radius:var(--r);padding:26px;transition:transform .2s,opacity .2s;opacity:.45}
+.tab:hover{transform:translateY(-4px);opacity:.8}
+.tab .letter{font-size:clamp(48px,8vw,88px);font-weight:900;line-height:1;display:block}
+.tab .kr{font-weight:900;font-size:clamp(16px,2.4vw,24px);display:block;margin-top:8px}
+.tab .en{font-size:13px;display:block;opacity:.85}
+.tab[aria-selected="true"]{opacity:1}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:520px){.tab{padding:16px;text-align:center}.tab .en{display:none}.tabs{gap:8px}}
+.panel{--c:var(--accent)}
+.panel[hidden]{display:none}
+.panel .head{background:#fff;border-radius:var(--r);padding:30px;margin-bottom:20px;border-top:8px solid var(--c)}
+.panel .head h3{font-size:clamp(22px,3.4vw,34px);margin:0;font-weight:900;letter-spacing:-.02em}
+.panel .head h3 b{color:var(--c)}
+.quote{font-size:26px;font-weight:900;color:var(--c);margin:0;line-height:1.3;letter-spacing:-.02em}
+.quote small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:8px;letter-spacing:0}
+.member .role{display:inline-block;background:var(--c);color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.member h3{font-size:32px}
+.badge{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700}
+.meet{border:0}
+.meet:nth-child(1){background:#d7e8ff}.meet:nth-child(2){background:#ffd9d2}.meet:nth-child(3){background:#fff0a8}.meet:nth-child(4){background:#e3dcff}
+.meet .icon{font-size:44px;line-height:1.2}
+.meet .tag{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;margin:10px 0 8px}
+.note{margin-top:20px;padding:24px 30px;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:800;font-size:clamp(16px,2.2vw,20px)}
+details{background:#fff;border-radius:24px;margin-bottom:12px}
+summary{cursor:pointer;padding:22px 28px;font-weight:900;font-size:clamp(17px,2.4vw,22px);list-style:none;display:flex;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .no{color:var(--accent);min-width:60px}
+summary::after{content:"+";margin-left:auto;font-size:28px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 28px 24px 104px;color:#444}
+@media(max-width:520px){details .body{padding-left:28px}}
+footer{background:var(--ink);color:#999;padding:70px 0 60px;font-size:15px}
+footer .logo{color:#fff;font-size:clamp(64px,14vw,160px);letter-spacing:-.05em;line-height:1;margin-bottom:18px}
+footer b{color:#fff}
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -167,6 +123,7 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
       <a href="#org">조직</a>
       <a href="#meetings">회의</a>
       <a href="#rules">규정</a>
+      <a class="cta" href="#org">부서 보기</a>
     </nav>
   </div>
 </header>
@@ -175,49 +132,45 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
 
 <div class="hero">
   <div class="wrap">
-    <div class="mascot" role="img" aria-label="SDA 공식 마스코트 다람쥐">🐿️</div>
-    <h1>SDA</h1>
-    <p class="full"><b>S</b>oftware <b>D</b>evelopment <b>A</b>lliance</p>
-    <p class="slogan">함께 연구하고, 스스로 창조한다</p>
-    <p class="slogan-en">Research Together, Create Independently</p>
+    <div class="hero-box">
+      <span class="float f1" aria-hidden="true">🌰</span><span class="float f2" aria-hidden="true">💻</span><span class="float f3" aria-hidden="true">⚙️</span><span class="float f4" aria-hidden="true">🌰</span>
+      <span class="mascot" role="img" aria-label="SDA 공식 마스코트 다람쥐">🐿️</span>
+      <p class="full"><b>S</b>oftware <b>D</b>evelopment <b>A</b>lliance</p>
+      <h1>Research Together,<br><em>Create</em> Independently!</h1>
+      <p class="kr">함께 연구하고, 스스로 창조한다</p>
+      <div class="btns"><a class="btn" href="#about">SDA 알아보기</a><a class="btn ghost" href="#org">조직 구성 보기</a></div>
+    </div>
   </div>
+  <div class="marquee" aria-hidden="true"><div>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i></div></div>
 </div>
 
 <section id="about">
   <div class="wrap">
-    <div class="eyebrow">About</div>
-    <h2>SDA는 어떤 곳인가요?</h2>
-    <p class="lead">SDA는 <b>Software Development Alliance(소프트웨어 개발 연합)</b>의 약자로, 독자적인 소프트웨어 개발과 기술 연구를 목적으로 설립된 개발 조직입니다.</p>
-    <div class="grid g2">
-      <div class="card">
-        <h3>우리가 추구하는 것</h3>
-        <div class="values">
-          <span class="pill">🧭 기술적 독립성</span>
-          <span class="pill">🛡️ 안전성</span>
-          <span class="pill">⚡ 효율성</span>
-          <span class="pill">🕊️ 개발의 자유</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>공식 마스코트 — 다람쥐 🐿️</h3>
-        <p class="muted">공식 슬로건: “함께 연구하고, 스스로 창조한다”</p>
-      </div>
+    <div class="eyebrow rv">About</div>
+    <h2 class="rv">SDA는<br>어떤 곳인가요?</h2>
+    <p class="lead rv">SDA는 <b>Software Development Alliance(소프트웨어 개발 연합)</b>의 약자로, 독자적인 소프트웨어 개발과 기술 연구를 목적으로 설립된 개발 조직입니다.</p>
+    <div class="values rv">
+      <div class="pill"><span class="em">🧭</span>기술적 독립성</div>
+      <div class="pill"><span class="em">🛡️</span>안전성</div>
+      <div class="pill"><span class="em">⚡</span>효율성</div>
+      <div class="pill"><span class="em">🕊️</span>개발의 자유</div>
     </div>
+    <div class="masc-card rv"><span class="big">🐿️</span><div><h3>공식 마스코트 — 다람쥐</h3><p>공식 슬로건: “함께 연구하고, 스스로 창조한다”</p></div></div>
   </div>
 </section>
 
-<section id="org">
+<section id="org" class="alt">
   <div class="wrap">
-    <div class="eyebrow">Organization</div>
-    <h2>조직 구성</h2>
-    <p class="lead">SDA는 효율적인 조직 운영과 기술 개발을 위해 이사장과 세 개의 독립적인 부서로 구성됩니다.</p>
+    <div class="eyebrow rv">Organization</div>
+    <h2 class="rv">조직 구성</h2>
+    <p class="lead rv">SDA는 효율적인 조직 운영과 기술 개발을 위해 이사장과 세 개의 독립적인 부서로 구성됩니다.</p>
 
-    <div class="card chair" style="margin-bottom:24px">
+    <div class="card chair rv" style="margin-bottom:24px">
       <div class="avatar" aria-hidden="true">🥛</div>
       <div>
         <div class="title">우두두유머리 (이사장)</div>
         <p class="name">조아엘</p>
-        <h4 style="margin:10px 0 4px;font-size:14px;color:var(--accent-2)">자격 조건</h4>
+        <h4 style="margin:10px 0 4px;font-size:14px;color:var(--ink)">자격 조건</h4>
         <ul>
           <li>이사장은 우유를 먹을 수 있어야 한다.</li>
           <li>이사장은 책임감이 있어야 한다.</li>
@@ -225,7 +178,7 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
       </div>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="부서 선택">
+    <div class="tabs rv" role="tablist" aria-label="부서 선택">
       <button class="tab" role="tab" id="tab-e" aria-controls="panel-e" aria-selected="true" style="--c:var(--e)">
         <span class="letter">E</span><span class="kr">경영부</span><span class="en">Executive Division</span>
       </button>
@@ -265,7 +218,7 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
           </p>
         </div>
       </div>
-      <h4 style="margin:26px 0 10px;color:var(--muted);letter-spacing:2px">TEAM MEMBERS</h4>
+      <h4 style="margin:26px 0 10px;color:var(--ink);letter-spacing:1px;font-size:20px;font-weight:900">TEAM MEMBERS</h4>
       <div class="grid g2">
         <div class="card member">
           <div class="role">E부서 대표 및 경영 총괄</div>
@@ -309,7 +262,7 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
           <p class="quote">“안 된다고 말하는 사람이 아니라, 되게 만드는 방법을 찾는 사람이 된다.”</p>
         </div>
       </div>
-      <h4 style="margin:26px 0 10px;color:var(--muted);letter-spacing:2px">TEAM MEMBERS</h4>
+      <h4 style="margin:26px 0 10px;color:var(--ink);letter-spacing:1px;font-size:20px;font-weight:900">TEAM MEMBERS</h4>
       <p class="muted" style="margin-top:0">F부서는 현대경제학과 과학을 바탕으로 예산을 편성하고 자산을 관리하는 재무 중심 부서입니다.</p>
       <div class="grid g2">
         <div class="card member">
@@ -359,7 +312,7 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
           </p>
         </div>
       </div>
-      <h4 style="margin:26px 0 10px;color:var(--muted);letter-spacing:2px">TEAM MEMBERS</h4>
+      <h4 style="margin:26px 0 10px;color:var(--ink);letter-spacing:1px;font-size:20px;font-weight:900">TEAM MEMBERS</h4>
       <p class="muted" style="margin-top:0">O부서는 기술적 자유와 독립성을 기반으로 소프트웨어를 설계하고 개발하는 기술 중심 부서입니다.</p>
       <div class="grid g2">
         <div class="card member">
@@ -381,10 +334,10 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
 
 <section id="meetings">
   <div class="wrap">
-    <div class="eyebrow">Meetings</div>
-    <h2>회의 종류</h2>
-    <p class="lead">SDA는 효율적인 조직 운영과 기술 개발을 위해 총 4가지 방식의 회의를 합니다.</p>
-    <div class="grid g4">
+    <div class="eyebrow rv">Meetings</div>
+    <h2 class="rv">회의 종류</h2>
+    <p class="lead rv">SDA는 효율적인 조직 운영과 기술 개발을 위해 총 4가지 방식의 회의를 합니다.</p>
+    <div class="grid g4 rv">
       <div class="card meet">
         <div class="icon">📅</div>
         <div class="tag">주 1회</div>
@@ -430,15 +383,15 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
         </ul>
       </div>
     </div>
-    <div class="note">📝 모든 회의 내용은 기록되며, 기록한 것은 수정할 수 없다.</div>
+    <div class="note rv">📝 모든 회의 내용은 기록되며, 기록한 것은 수정할 수 없다.</div>
   </div>
 </section>
 
-<section id="rules">
+<section id="rules" class="alt">
   <div class="wrap">
-    <div class="eyebrow">Regulations</div>
-    <h2>대표 선출 및 승계 규정</h2>
-    <p class="lead">각 조항을 눌러 내용을 확인하세요.</p>
+    <div class="eyebrow rv">Regulations</div>
+    <h2 class="rv">대표 선출 및 승계 규정</h2>
+    <p class="lead rv">각 조항을 눌러 내용을 확인하세요.</p>
 
     <details open>
       <summary><span class="no">제1조</span>대표의 임기</summary>
@@ -503,13 +456,23 @@ footer .logo { justify-content: center; color: var(--text); margin-bottom: 6px; 
 
 <footer>
   <div class="wrap">
-    <div class="logo">🐿️ S<span>D</span>A</div>
-    Software Development Alliance<br>
+    <div class="logo">S<span>D</span>A</div>
+    <b>Software Development Alliance</b> 🐿️<br>
     함께 연구하고, 스스로 창조한다 · Research Together, Create Independently
   </div>
 </footer>
 
 <script>
+(function () {
+  document.documentElement.classList.add('js');
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+})();
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   function select(tab, focus) {
