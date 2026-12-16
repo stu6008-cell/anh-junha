@@ -111,6 +111,54 @@ footer b{color:#fff}
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+
+/* v3: full-screen immersive look */
+header.nav{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+header.nav .logo span{color:var(--yellow)}
+header.nav nav a:hover{background:rgba(255,255,255,.18)}
+header.nav nav a.cta{background:#fff;color:var(--ink)}
+header.nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.nav.scrolled .logo span{color:var(--accent)}
+header.nav.scrolled nav a:hover{background:var(--soft)}
+header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
+.hero{padding:0}
+.hero .wrap{max-width:none;padding:0}
+.hero-box{border-radius:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:110px 20px 90px;
+  background:linear-gradient(125deg,#ff8a1f,#ff4d6d,#8b5cf6,#2f7bff,#ff8a1f);background-size:400% 400%;animation:flow 18s ease infinite}
+@keyframes flow{50%{background-position:100% 50%}}
+.hero-box::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.35),transparent 60%);pointer-events:none}
+.hero-box>*{position:relative;z-index:1}
+.hero-box>.float{position:absolute;opacity:.9}
+.hero h1{font-size:clamp(46px,min(9.5vw,14.5vh),150px);text-shadow:0 6px 40px rgba(0,0,0,.18)}
+.hero h1 em{color:var(--yellow)}
+.hero .full{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);margin-top:14px}
+.hero .kr{font-size:clamp(20px,3.2vw,36px)}
+.btn{background:#fff;color:var(--ink)}
+.btn:hover{background:var(--yellow)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.scroll{position:absolute!important;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;letter-spacing:3px;opacity:.85;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(-50%,8px)}}
+.marquee{margin-top:0}
+#about{text-align:center}
+#about h2{font-size:clamp(38px,7.5vw,96px)}
+#about .lead{margin-left:auto;margin-right:auto;font-size:clamp(18px,2.6vw,28px);max-width:900px;color:#333}
+#about .pill{text-align:left}
+#about .masc-card{text-align:left}
+.tab{min-height:clamp(150px,26vw,300px);display:flex;flex-direction:column;justify-content:space-between;opacity:.55}
+.tab .letter{font-size:clamp(60px,12vw,150px)}
+.tab[aria-selected="true"]{opacity:1;transform:translateY(-6px);box-shadow:0 18px 40px -18px var(--c)}
+#meetings{background:#111;color:#fff}
+#meetings .lead{color:#aaa}
+#meetings .card{color:var(--ink)}
+#meetings .note{background:var(--accent)}
+#rules{background:#fff}
+#rules details{border-radius:0;margin:0;border-bottom:2px solid var(--ink);background:transparent}
+#rules details:first-of-type{border-top:2px solid var(--ink)}
+#rules summary{padding:30px 4px;font-size:clamp(19px,3vw,30px);letter-spacing:-.02em}
+#rules summary:hover{color:var(--accent)}
+#rules details .body{padding:0 4px 30px 80px;font-size:17px}
+@media(max-width:520px){#rules details .body{padding-left:4px}}
 </style>
 </head>
 <body>
@@ -139,6 +187,7 @@ footer b{color:#fff}
       <h1>Research Together,<br><em>Create</em> Independently!</h1>
       <p class="kr">함께 연구하고, 스스로 창조한다</p>
       <div class="btns"><a class="btn" href="#about">SDA 알아보기</a><a class="btn ghost" href="#org">조직 구성 보기</a></div>
+      <span class="scroll" aria-hidden="true">SCROLL ↓</span>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i>SOFTWARE DEVELOPMENT ALLIANCE<i>✦</i>함께 연구하고, 스스로 창조한다<i>✦</i>DON'T LIKE IT? FORK IT.<i>✦</i>PARADIGM<i>✦</i></div></div>
@@ -465,6 +514,9 @@ footer b{color:#fff}
 <script>
 (function () {
   document.documentElement.classList.add('js');
+  var nav = document.querySelector('header.nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var els = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
