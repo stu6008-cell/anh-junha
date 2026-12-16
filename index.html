@@ -184,6 +184,24 @@ header.nav.scrolled nav a.cta{background:var(--ink);color:#fff}
 .pill{min-height:120px;justify-content:flex-end}
 .avatar{font-size:26px;font-weight:900;letter-spacing:-1px}
 .meet .icon{font-size:44px;font-weight:900;line-height:1.1;letter-spacing:-.03em}
+
+/* v6: one accent colour only */
+:root{--e:var(--accent);--f:var(--accent);--o:var(--accent);--yellow:var(--accent)}
+.hero h1 em,.hero .full b,header.nav .logo span{color:var(--accent)}
+.btn:hover,.btn.ghost:hover{background:var(--accent);color:#fff}
+.pill:nth-child(n){background:var(--soft)}
+.chair{background:#fff;border:2px solid var(--ink)}
+.avatar{background:var(--ink);color:#fff}
+.tab{background:var(--ink);opacity:.3}
+.tab:hover{opacity:.6}
+.tab[aria-selected="true"]{background:var(--accent);opacity:1;box-shadow:none}
+.panel .head{border-top-color:var(--ink)}
+.member .role{background:var(--ink)}
+.meet:nth-child(n){background:#1c1c1c;color:#fff}
+#meetings .card{color:#fff}
+.meet .icon{color:var(--accent)}
+.meet .tag{background:#fff;color:var(--ink)}
+#meetings .note{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
